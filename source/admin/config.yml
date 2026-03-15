@@ -1,0 +1,21 @@
+backend:
+  name: github
+  repo: dongyuLU/bloguse   # 你的 GitHub 仓库
+  branch: master            # 你的主分支
+  site_domain: 8.145.45.202  # 你的 IP 或域名
+
+media_folder: "source/images"          # 图片上传路径
+public_folder: "/images"               # 图片访问路径
+
+collections:
+  - name: "posts"
+    label: "文章"
+    folder: "source/_posts"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - {label: "标题", name: "title", widget: "string"}
+      - {label: "日期", name: "date", widget: "datetime"}
+      - {label: "分类", name: "categories", widget: "list", required: false}
+      - {label: "标签", name: "tags", widget: "list", required: false}
+      - {label: "正文", name: "body", widget: "markdown"}
